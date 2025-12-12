@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1024">
+<title>Silver Jubilee</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Playfair+Display:wght@700;900&family=Cormorant+Garamond:wght@700&family=Alex+Brush&display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:20px;text-align:center;font-family:Nunito;background:radial-gradient(circle,#ffe6f0,#ffd1e4,#f3b3cc);overflow-x:hidden;}
+.envelope{position:fixed;inset:0;background:radial-gradient(circle,#ffe6f0,#f5bcd4);display:flex;align-items:center;justify-content:center;z-index:50}
+.env-box{width:360px;height:240px;background:#fff;border-radius:22px;border:3px solid #ddd;box-shadow:0 20px 40px rgba(0,0,0,.25);cursor:pointer;position:relative}
+.env-flap{position:absolute;top:0;left:0;width:100%;height:60%;background:linear-gradient(135deg,#fff,#eee,#ffd6ea);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:.7s}
+.env-box.open .env-flap{transform:rotateX(180deg)}
+.env-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.env-text .t{font-family:'Alex Brush';font-size:2.6rem}
+
+.card{max-width:1000px;margin:auto;background:linear-gradient(135deg,#fff 0%,#f6f6f6 25%,#e2e2e2 45%,#fff 60%,#d9d9d9 80%,#fdfdfd 100%);
+border-radius:32px;border:4px solid #d0d0d0;padding:40px 40px 70px;box-shadow:0 22px 45px rgba(0,0,0,.2);opacity:0;transform:translateY(30px);transition:.8s;position:relative;overflow:hidden}
+.card.show{opacity:1;transform:none}
+
+.sideflower{position:absolute;width:200px;top:68%;transform:translateY(-50%);opacity:.9;z-index:0}
+.sideflower.left{left:20px}
+.sideflower.right{right:20px;transform:translateY(-50%) scaleX(-1)}
+.badge{position:absolute;bottom:18px;right:18px;width:140px;opacity:.95;z-index:0}
+
+.cross{font-size:3.2rem;font-weight:900;text-shadow:0 0 25px #fff,0 0 40px #ccc}
+.bible{font-family:'Alex Brush';font-size:1.8rem;font-weight:700;margin:6px 0 10px}
+
+.anniv img{width:280px;margin:0 auto 6px;display:block}
+.annitext{font-family:'Alex Brush';font-size:3.4rem;font-weight:900;color:#b0003a}
+
+.names{font-family:'Playfair Display';font-size:2.6rem;font-weight:900;margin:10px 0}
+h2{font-family:'Cormorant Garamond';font-size:3rem;font-weight:900}
+
+.joyous{font-size:1.45rem;font-weight:900;max-width:780px;margin:12px auto}
+
+.photo img{width:440px;border-radius:26px;box-shadow:0 0 35px rgba(200,100,150,.6);filter:brightness(1.2)}
+
+.bless{margin:18px 0;font-size:1.5rem;font-weight:800}
+
+.section{font-size:1.5rem;font-weight:800;margin-top:22px}
+.box-title{display:inline-block;padding:10px 28px;border-radius:18px;font-weight:900;background:linear-gradient(135deg,#fff,#e6e6e6,#f7e8ff);
+box-shadow:0 0 18px rgba(220,220,220,.9),0 0 30px rgba(200,200,255,.6);margin-bottom:10px}
+
+.final{font-size:1.5rem;font-weight:900;margin-top:22px}
+
+.petal{position:fixed;top:-10vh;width:18px;height:22px;background:radial-gradient(circle,#ffb3c7 0%,#cc0033 55%,#660000 100%);
+border-radius:60% 40% 70% 30%;animation:fall linear infinite;z-index:5}
+@keyframes fall{from{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}to{transform:translateY(120vh) rotate(360deg);opacity:0}}
+.sparkle{position:fixed;width:7px;height:7px;border-radius:50%;
+background:radial-gradient(circle,rgba(255,215,0,1) 0%,transparent 70%);animation:spark 2s ease-out infinite;z-index:6}
+@keyframes spark{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.2)}80%{opacity:.7}100%{opacity:0}}
+</style>
+</head>
+<body>
+
+<div class="envelope" id="env">
+  <div class="env-box" id="box">
+    <div class="env-flap"></div>
+    <div class="env-text">
+      <div class="t">Silver Jubilee</div>
+      <div>Tap to open ♡</div>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="card">
+  <img src="sideflower.png" class="sideflower left">
+  <img src="sideflower.png" class="sideflower right">
+  <img src="silver25.png" class="badge">
+
+  <div class="cross">✝</div>
+  <div class="bible">“Therefore what God has joined together, let no one separate.” — Mark 10:9</div>
+
+  <div class="anniv">
+    <img src="rose25.png">
+    <div class="annitext">Wedding Anniversary</div>
+  </div>
+
+  <div class="names">Packiaraj &amp; Sahaya Pusparani</div>
+
+  <h2>Thanksgiving Holy Mass &amp; Celebration</h2>
+
+  <div class="joyous">
+    On this joyous occasion, we give thanks to God for 25 beautiful years of love, faith and family.
+    We warmly invite you to join us in thanking the Lord and celebrating this special milestone.
+  </div>
+
+  <div class="photo"><img src="parents.jpg"></div>
+
+  <div class="bless">
+    With the blessings of<br>
+    <strong>Mrs Arokia Mary &amp; Mrs Regina Mary</strong>
+  </div>
+
+  <div class="section">
+    <div class="box-title">Holy Mass</div><br>
+    Church of the Sacred Heart, Pudukkottai<br>
+    28 December 2025, Sunday @ 10.30am
+  </div>
+
+  <div class="section">
+    <div class="box-title">Reception</div><br>
+    Aananda Minihalls (Opp Perangulam Bus Stop) @ 12.30pm
+  </div>
+
+  <div class="final">
+    Your presence, prayers and blessings are the greatest gift<br>
+    to our family on this blessed day. 💗💐
+  </div>
+</div>
+
+<audio id="bgm" src="music.mp3" loop></audio>
+
+<script>
+const env=document.getElementById("env");
+const box=document.getElementById("box");
+const card=document.getElementById("card");
+const audio=document.getElementById("bgm");
+env.onclick=()=>{box.classList.add("open");setTimeout(()=>{env.style.display="none";card.classList.add("show");audio.play().catch(()=>{});},700)};
+for(let i=0;i<45;i++){let p=document.createElement("div");p.className="petal";p.style.left=Math.random()*100+"vw";p.style.animationDuration=(9+Math.random()*6)+"s";document.body.appendChild(p)}
+for(let i=0;i<90;i++){let s=document.createElement("div");s.className="sparkle";s.style.left=Math.random()*100+"vw";s.style.top=Math.random()*100+"vh";s.style.animationDelay=Math.random()*3+"s";document.body.appendChild(s)}
+</script>
+</body>
+</html>
